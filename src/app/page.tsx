@@ -24,10 +24,10 @@ const FILTERS: { key: FilterType; label: string }[] = [
 ];
 
 function CategoryIcon({ category }: { category: ProjectCategory }) {
-  if (category === "web") return <Globe className="h-4 w-4 text-amber-700" />;
+  if (category === "web") return <Globe className="h-4 w-4 text-stone-700" />;
   if (category === "mobile")
-    return <Smartphone className="h-4 w-4 text-amber-700" />;
-  return <Monitor className="h-4 w-4 text-amber-700" />;
+    return <Smartphone className="h-4 w-4 text-stone-700" />;
+  return <Monitor className="h-4 w-4 text-stone-700" />;
 }
 
 export default function HomePage() {
@@ -63,9 +63,9 @@ export default function HomePage() {
   );
 
   return (
-    <div className="min-h-screen bg-[#F7F5F0] text-zinc-900">
+    <div className="min-h-screen bg-[#F4F1EA] text-zinc-900">
       {/* Üst Çizgi & Navigasyon */}
-      <header className="border-b border-stone-200/90 bg-[#F7F5F0]/90 backdrop-blur-sm sticky top-0 z-30">
+      <header className="sticky top-0 z-30 border-b border-stone-300/70 bg-[#F4F1EA]/90 backdrop-blur-sm">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-stone-300 bg-white font-serif text-lg font-semibold tracking-tight text-zinc-900 shadow-xs">
@@ -93,8 +93,8 @@ export default function HomePage() {
 
       <main className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         {/* Editoryal Hero */}
-        <section className="mb-12 border-b border-stone-200/90 pb-10">
-          <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-amber-800">
+        <section className="mb-10 border-b border-stone-300/70 pb-8">
+          <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-stone-500">
             Yayınlanan Çalışmalar Arşivi
           </p>
           <h1 className="max-w-3xl font-serif text-4xl font-medium tracking-tight text-zinc-900 sm:text-5xl">
@@ -170,46 +170,44 @@ export default function HomePage() {
               return (
                 <section
                   key={group.key}
-                  className="rounded-2xl border border-stone-200/80 bg-white/40 p-5 sm:p-6"
+                  className="rounded-2xl border border-stone-300/70 bg-[#FAF9F6]/60 p-4 sm:p-6"
                 >
-                  <div className="mb-5 flex items-center justify-between border-b border-stone-200/70 pb-3">
+                  <div className="mb-5 flex items-center justify-between border-b border-stone-200/80 pb-3">
                     <div className="flex items-center gap-2">
                       <CategoryIcon category={group.key} />
                       <h2 className="font-serif text-lg font-medium text-zinc-900">
                         {group.title}
                       </h2>
                     </div>
-                    <span className="rounded-md bg-stone-100 px-2 py-0.5 font-mono text-xs text-stone-600">
+                    <span className="rounded-md bg-stone-200/70 px-2 py-0.5 font-mono text-xs text-stone-700">
                       {items.length}
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                     {items.map((project) => (
                       <article
                         key={project.id}
-                        className={`group flex flex-col justify-between rounded-xl border border-stone-200/90 bg-white p-6 transition-all hover:border-stone-300 hover:shadow-sm ${
-                          project.featured ? "lg:col-span-2 md:col-span-2" : ""
-                        }`}
+                        className="group flex flex-col justify-between rounded-xl border border-stone-200/90 bg-[#FAF9F6] p-5 transition-all hover:border-stone-300 hover:shadow-xs"
                       >
                         <div>
-                          <div className="mb-4 flex items-center justify-between gap-2">
-                            <span className="inline-flex items-center gap-1.5 rounded-md border border-stone-200 bg-[#F7F5F0] px-2.5 py-1 text-xs font-medium text-stone-700">
+                          <div className="mb-3 flex items-center justify-between gap-2">
+                            <span className="inline-flex items-center gap-1.5 rounded-md border border-stone-200 bg-[#F4F1EA] px-2.5 py-1 text-xs font-medium text-stone-700">
                               <CategoryIcon category={project.category} />
                               {project.categoryLabel}
                             </span>
-                            <span className="font-mono text-xs text-stone-500">
-                              {project.version} · {project.platform}
+                            <span className="font-mono text-[11px] text-stone-500">
+                              {project.version}
                             </span>
                           </div>
 
-                          <h3 className="font-serif text-2xl font-medium tracking-tight text-zinc-900">
+                          <h3 className="font-serif text-xl font-medium tracking-tight text-zinc-900">
                             {project.title}
                           </h3>
-                          <p className="mt-1 text-sm font-medium text-amber-800">
+                          <p className="mt-1 text-xs font-medium text-stone-600">
                             {project.subtitle}
                           </p>
-                          <p className="mt-3 text-sm leading-relaxed text-stone-600">
+                          <p className="mt-2.5 text-sm leading-relaxed text-stone-600 line-clamp-3">
                             {project.description}
                           </p>
 
@@ -217,7 +215,7 @@ export default function HomePage() {
                             {project.techStack.map((tech) => (
                               <span
                                 key={tech}
-                                className="rounded-md bg-stone-100 px-2 py-0.5 text-xs font-medium text-stone-600"
+                                className="rounded-md bg-stone-200/60 px-2 py-0.5 text-[11px] font-medium text-stone-700"
                               >
                                 {tech}
                               </span>
@@ -225,16 +223,16 @@ export default function HomePage() {
                           </div>
                         </div>
 
-                        <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t border-stone-100 pt-4">
+                        <div className="mt-5 flex items-center gap-2 border-t border-stone-200/70 pt-4">
                           {project.liveUrl && (
                             <a
                               href={project.liveUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-zinc-900 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-zinc-800"
+                              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-zinc-900 px-3 py-2 text-xs font-semibold text-stone-50 transition-colors hover:bg-zinc-800"
                             >
                               Siteye Git
-                              <ArrowUpRight className="h-3.5 w-3.5" />
+                              <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
                             </a>
                           )}
 
@@ -243,16 +241,18 @@ export default function HomePage() {
                               href={project.downloadUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-amber-700 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-amber-800"
+                              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-stone-800 px-3 py-2 text-xs font-semibold text-stone-50 transition-colors hover:bg-stone-700"
                             >
-                              <Download className="h-3.5 w-3.5" />
-                              {project.downloadLabel ?? "İndir"}
+                              <Download className="h-3.5 w-3.5 shrink-0" />
+                              <span className="truncate">
+                                {project.downloadLabel ?? "İndir"}
+                              </span>
                             </a>
                           )}
 
                           <button
                             onClick={() => setSelectedProject(project)}
-                            className="ml-auto inline-flex min-h-[40px] items-center rounded-lg border border-stone-200 px-3 py-2 text-xs font-medium text-stone-700 transition-colors hover:bg-stone-50"
+                            className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs font-medium text-stone-700 transition-colors hover:bg-stone-100"
                           >
                             Detaylar
                           </button>

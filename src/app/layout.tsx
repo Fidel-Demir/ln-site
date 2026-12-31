@@ -27,7 +27,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="tr" className={`${newsreader.variable} ${jakarta.variable}`}>
-      <body className="min-h-screen bg-[#F7F5F0] font-sans text-zinc-900 antialiased selection:bg-amber-200/70 selection:text-zinc-900">
+      <body className="min-h-screen bg-[#F4F1EA] font-sans text-zinc-900 antialiased selection:bg-stone-300 selection:text-zinc-900">
         {children}
       </body>
     </html>
