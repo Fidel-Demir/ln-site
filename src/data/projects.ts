@@ -240,18 +240,22 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "featherhud",
     title: "FeatherHUD",
-    subtitle: "Hafif Sistem & Performans HUD Aracı",
+    subtitle: "Masaüstü Canlı Kuş Animasyonları",
     description:
-      "Oyun ve masaüstü kullanımında sistem kaynaklarını ve anlık değerleri sade bir arayüzle takip etmenizi sağlayan hafif araç.",
+      "Windows masaüstünde güvercin ve sinek kuşu şeklinde iki canlı animasyon bulunduran, yem serpme ve dal çizme kısayollarına sahip hafif masaüstü uygulaması.",
     category: "desktop",
-    categoryLabel: "Masaüstü Aracı",
+    categoryLabel: "Masaüstü (EXE)",
     version: "v1.0.0",
     platform: "Windows 10/11",
-    techStack: ["C#", ".NET", "WPF"],
+    techStack: ["Windows", "Animasyon", "HUD"],
+    downloadUrl:
+      "https://github.com/Fidel-Demir/FeatherHUD/archive/refs/heads/main.zip",
+    downloadLabel: "İndir (.zip)",
     repoUrl: "https://github.com/Fidel-Demir/FeatherHUD",
     highlights: [
-      "Düşük kaynak tüketimli şeffaf HUD arayüzü",
-      "GitHub üzerinden açık kaynak erişim",
+      "Güvercin ve sinek kuşu canlı masaüstü animasyonları",
+      "Kısayollarla yem serpme ve dal çizme etkileşimi",
+      "config.json ile özelleştirilebilir yapı",
     ],
   },
   {
@@ -265,25 +269,13 @@ export const PROJECTS: ProjectItem[] = [
     version: "v1.0.0",
     platform: "Windows 10/11",
     techStack: ["C#", ".NET", "WPF"],
+    downloadUrl:
+      "https://github.com/Fidel-Demir/FileGuard/releases/download/v1.0.0/FileGuard.exe",
+    downloadLabel: "İndir (.exe)",
+    repoUrl: "https://github.com/Fidel-Demir/FileGuard",
     highlights: [
       "Gerçek zamanlı dosya sistemi izleme",
       "Düşük gecikmeli güvenlik bildirimleri",
-    ],
-  },
-  {
-    id: "bird-flock",
-    title: "Bird Flock",
-    subtitle: "Sürü Simülasyonu & Etkileşimli Sahne",
-    description:
-      "Boids algoritması mantığıyla sürü davranışlarını ve hareket dinamiklerini görselleştiren etkileşimli simülasyon projesi.",
-    category: "desktop",
-    categoryLabel: "Simülasyon",
-    version: "v1.0.0",
-    platform: "Windows / Masaüstü",
-    techStack: ["Simülasyon", "Fizik", "Grafik"],
-    highlights: [
-      "Gerçek zamanlı sürü hareketi ve kaçınma dinamikleri",
-      "Akıcı kare hızı odaklı yapı",
     ],
   },
 ];
