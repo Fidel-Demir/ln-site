@@ -159,9 +159,6 @@ export const PROJECTS: ProjectItem[] = [
     platform: "Android APK",
     techStack: ["Android", "Kotlin", "Web"],
     featured: true,
-    downloadUrl:
-      "https://github.com/Fidel-Demir/Ramadora/releases/latest/download/Ramadoro.apk",
-    downloadLabel: "Ramadoro.apk İndir",
     repoUrl: "https://github.com/Fidel-Demir/Ramadora",
     highlights: [
       "Tek tıkla Android APK kurulumu",
@@ -179,9 +176,6 @@ export const PROJECTS: ProjectItem[] = [
     version: "v1.2.0",
     platform: "Android 8.0+",
     techStack: ["Kotlin", "Jetpack Compose", "Material 3"],
-    downloadUrl:
-      "https://github.com/Fidel-Demir/Not-Defteri/releases/latest/download/NotDefteri.apk",
-    downloadLabel: "NotDefteri.apk İndir",
     repoUrl: "https://github.com/Fidel-Demir/Not-Defteri",
     highlights: [
       "Material Design 3 dinamik renk desteği",
@@ -200,9 +194,6 @@ export const PROJECTS: ProjectItem[] = [
     version: "v3.0.2",
     platform: "Windows 10/11 (x64)",
     techStack: ["Python", "CustomTkinter", "yt-dlp", "FFmpeg"],
-    downloadUrl:
-      "https://github.com/Fidel-Demir/Leanellus/releases/latest/download/Leanellus-Downloader.exe",
-    downloadLabel: "Leanellus Downloader.exe İndir",
     repoUrl: "https://github.com/Fidel-Demir/Leanellus",
     highlights: [
       "4K/1080p video ve MP3 ses ayıklama",
@@ -221,9 +212,6 @@ export const PROJECTS: ProjectItem[] = [
     version: "v1.8.0",
     platform: "Windows 10/11 (.NET)",
     techStack: ["C#", ".NET 9", "WPF"],
-    downloadUrl:
-      "https://github.com/Fidel-Demir/LN-File-Converter/releases/latest/download/ApexConverter.exe",
-    downloadLabel: "ApexConverter.exe İndir",
     repoUrl: "https://github.com/Fidel-Demir/LN-File-Converter",
     highlights: [
       "Sürükle-bırak ile toplu dosya dönüştürme",
@@ -242,9 +230,6 @@ export const PROJECTS: ProjectItem[] = [
     version: "v1.0.5",
     platform: "Windows 10/11",
     techStack: ["Python", "PyQt/Tkinter"],
-    downloadUrl:
-      "https://github.com/Fidel-Demir/Ekran-Goruntusu-ve-Cizim/releases/latest/download/EkranCizim.exe",
-    downloadLabel: "EkranÇizim.exe İndir",
     repoUrl: "https://github.com/Fidel-Demir/Ekran-Goruntusu-ve-Cizim",
     highlights: [
       "Tek tuşla panoya kopyalama veya PNG kaydetme",
