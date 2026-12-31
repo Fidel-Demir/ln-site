@@ -30,6 +30,91 @@ function CategoryIcon({ category }: { category: ProjectCategory }) {
   return <Monitor className="h-4 w-4 text-stone-700" />;
 }
 
+function ProjectCard({
+  project,
+  onSelect,
+}: {
+  project: ProjectItem;
+  onSelect: (p: ProjectItem) => void;
+}) {
+  const shortDownloadLabel =
+    project.category === "mobile"
+      ? "İndir (.apk)"
+      : project.category === "desktop" || project.downloadUrl?.endsWith(".exe")
+        ? "İndir (.exe)"
+        : "İndir";
+
+  return (
+    <article className="group flex flex-col justify-between rounded-xl border border-stone-200/90 bg-[#FAF9F6] p-5 transition-all hover:border-stone-300 hover:shadow-xs">
+      <div>
+        <div className="mb-3 flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-stone-200 bg-[#F4F1EA] px-2.5 py-1 text-xs font-medium text-stone-700">
+            <CategoryIcon category={project.category} />
+            {project.categoryLabel}
+          </span>
+          <span className="font-mono text-[11px] text-stone-500">
+            {project.version}
+          </span>
+        </div>
+
+        <h3 className="font-serif text-xl font-medium tracking-tight text-zinc-900">
+          {project.title}
+        </h3>
+        <p className="mt-1 text-xs font-medium text-stone-600">
+          {project.subtitle}
+        </p>
+        <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-stone-600">
+          {project.description}
+        </p>
+
+        <div className="mt-4 flex flex-wrap gap-1.5">
+          {project.techStack.map((tech) => (
+            <span
+              key={tech}
+              className="rounded-md bg-stone-200/60 px-2 py-0.5 text-[11px] font-medium text-stone-700"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-stone-200/70 pt-4">
+        {project.liveUrl && (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-zinc-900 px-3 py-2 text-xs font-semibold text-stone-50 transition-colors hover:bg-zinc-800"
+          >
+            Siteye Git
+            <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+          </a>
+        )}
+
+        {project.downloadUrl && (
+          <a
+            href={project.downloadUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-stone-800 px-3 py-2 text-xs font-semibold text-stone-50 transition-colors hover:bg-stone-700"
+          >
+            <Download className="h-3.5 w-3.5 shrink-0" />
+            <span>{shortDownloadLabel}</span>
+          </a>
+        )}
+
+        <button
+          onClick={() => onSelect(project)}
+          className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg border border-stone-300 bg-white px-3.5 py-2 text-xs font-medium text-stone-700 transition-colors hover:bg-stone-100"
+        >
+          Detaylar
+        </button>
+      </div>
+    </article>
+  );
+}
+
 export default function HomePage() {
   const [activeFilter, setActiveFilter] = useState<FilterType>("all");
   const [query, setQuery] = useState("");
@@ -186,78 +271,11 @@ export default function HomePage() {
 
                   <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                     {items.map((project) => (
-                      <article
+                      <ProjectCard
                         key={project.id}
-                        className="group flex flex-col justify-between rounded-xl border border-stone-200/90 bg-[#FAF9F6] p-5 transition-all hover:border-stone-300 hover:shadow-xs"
-                      >
-                        <div>
-                          <div className="mb-3 flex items-center justify-between gap-2">
-                            <span className="inline-flex items-center gap-1.5 rounded-md border border-stone-200 bg-[#F4F1EA] px-2.5 py-1 text-xs font-medium text-stone-700">
-                              <CategoryIcon category={project.category} />
-                              {project.categoryLabel}
-                            </span>
-                            <span className="font-mono text-[11px] text-stone-500">
-                              {project.version}
-                            </span>
-                          </div>
-
-                          <h3 className="font-serif text-xl font-medium tracking-tight text-zinc-900">
-                            {project.title}
-                          </h3>
-                          <p className="mt-1 text-xs font-medium text-stone-600">
-                            {project.subtitle}
-                          </p>
-                          <p className="mt-2.5 text-sm leading-relaxed text-stone-600 line-clamp-3">
-                            {project.description}
-                          </p>
-
-                          <div className="mt-4 flex flex-wrap gap-1.5">
-                            {project.techStack.map((tech) => (
-                              <span
-                                key={tech}
-                                className="rounded-md bg-stone-200/60 px-2 py-0.5 text-[11px] font-medium text-stone-700"
-                              >
-                                {tech}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-
-                        <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-stone-200/70 pt-4">
-                          {project.liveUrl && (
-                            <a
-                              href={project.liveUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-zinc-900 px-3 py-2 text-xs font-semibold text-stone-50 transition-colors hover:bg-zinc-800"
-                            >
-                              Siteye Git
-                              <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
-                            </a>
-                          )}
-
-                          {project.downloadUrl && (
-                            <a
-                              href={project.downloadUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-stone-800 px-3 py-2 text-xs font-semibold text-stone-50 transition-colors hover:bg-stone-700"
-                            >
-                              <Download className="h-3.5 w-3.5 shrink-0" />
-                              <span className="truncate">
-                                {project.downloadLabel ?? "İndir"}
-                              </span>
-                            </a>
-                          )}
-
-                          <button
-                            onClick={() => setSelectedProject(project)}
-                            className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs font-medium text-stone-700 transition-colors hover:bg-stone-100"
-                          >
-                            Detaylar
-                          </button>
-                        </div>
-                      </article>
+                        project={project}
+                        onSelect={setSelectedProject}
+                      />
                     ))}
                   </div>
                 </section>
