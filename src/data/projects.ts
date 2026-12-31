@@ -237,4 +237,53 @@ export const PROJECTS: ProjectItem[] = [
       "Düşük RAM tüketimi",
     ],
   },
+  {
+    id: "featherhud",
+    title: "FeatherHUD",
+    subtitle: "Hafif Sistem & Performans HUD Aracı",
+    description:
+      "Oyun ve masaüstü kullanımında sistem kaynaklarını ve anlık değerleri sade bir arayüzle takip etmenizi sağlayan hafif araç.",
+    category: "desktop",
+    categoryLabel: "Masaüstü Aracı",
+    version: "v1.0.0",
+    platform: "Windows 10/11",
+    techStack: ["C#", ".NET", "WPF"],
+    repoUrl: "https://github.com/Fidel-Demir/FeatherHUD",
+    highlights: [
+      "Düşük kaynak tüketimli şeffaf HUD arayüzü",
+      "GitHub üzerinden açık kaynak erişim",
+    ],
+  },
+  {
+    id: "fileguard",
+    title: "FileGuard",
+    subtitle: "Sistem Güvenliği & Dosya Koruma Monitörü",
+    description:
+      "Kritik klasörleri ve dosya hareketlerini anlık olarak izleyen, yetkisiz değişikliklere karşı koruma sağlayan Windows masaüstü güvenlik aracı.",
+    category: "desktop",
+    categoryLabel: "Masaüstü (EXE)",
+    version: "v1.0.0",
+    platform: "Windows 10/11",
+    techStack: ["C#", ".NET", "WPF"],
+    highlights: [
+      "Gerçek zamanlı dosya sistemi izleme",
+      "Düşük gecikmeli güvenlik bildirimleri",
+    ],
+  },
+  {
+    id: "bird-flock",
+    title: "Bird Flock",
+    subtitle: "Sürü Simülasyonu & Etkileşimli Sahne",
+    description:
+      "Boids algoritması mantığıyla sürü davranışlarını ve hareket dinamiklerini görselleştiren etkileşimli simülasyon projesi.",
+    category: "desktop",
+    categoryLabel: "Simülasyon",
+    version: "v1.0.0",
+    platform: "Windows / Masaüstü",
+    techStack: ["Simülasyon", "Fizik", "Grafik"],
+    highlights: [
+      "Gerçek zamanlı sürü hareketi ve kaçınma dinamikleri",
+      "Akıcı kare hızı odaklı yapı",
+    ],
+  },
 ];
