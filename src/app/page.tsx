@@ -223,13 +223,13 @@ export default function HomePage() {
                           </div>
                         </div>
 
-                        <div className="mt-5 flex items-center gap-2 border-t border-stone-200/70 pt-4">
+                        <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-stone-200/70 pt-4">
                           {project.liveUrl && (
                             <a
                               href={project.liveUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-zinc-900 px-3 py-2 text-xs font-semibold text-stone-50 transition-colors hover:bg-zinc-800"
+                              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-zinc-900 px-3 py-2 text-xs font-semibold text-stone-50 transition-colors hover:bg-zinc-800"
                             >
                               Siteye Git
                               <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
@@ -241,7 +241,7 @@ export default function HomePage() {
                               href={project.downloadUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-stone-800 px-3 py-2 text-xs font-semibold text-stone-50 transition-colors hover:bg-stone-700"
+                              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-stone-800 px-3 py-2 text-xs font-semibold text-stone-50 transition-colors hover:bg-stone-700"
                             >
                               <Download className="h-3.5 w-3.5 shrink-0" />
                               <span className="truncate">

@@ -79,23 +79,6 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
-    id: "oyun-kutuphanem",
-    title: "Oyun Kütüphanem",
-    subtitle: "Kişisel Oyun Koleksiyonu",
-    description:
-      "Kişisel oyun kütüphanesini düzenlemek ve takip etmek için tasarlanmış hafif web arayüzü.",
-    category: "web",
-    categoryLabel: "Web Platformu",
-    version: "v1.0.0",
-    platform: "Web (Vercel)",
-    techStack: ["Next.js", "Tailwind CSS"],
-    liveUrl: "https://oyun-kutuphanem.vercel.app",
-    highlights: [
-      "Sade ve hızlı koleksiyon yönetimi",
-      "Mobil ve masaüstü uyumlu düzen",
-    ],
-  },
-  {
     id: "honca-yufka",
     title: "Honca Yufka",
     subtitle: "Yerel İşletme & Ürün Tanıtım Sitesi",
