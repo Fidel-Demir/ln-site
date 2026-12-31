@@ -154,6 +154,116 @@ export default function HomePage() {
               Arama terimini temizleyip tüm projeleri görüntüleyebilirsiniz.
             </p>
           </div>
+        ) : activeFilter === "all" ? (
+          <div className="space-y-8">
+            {(
+              [
+                { key: "web", title: "Web Siteleri & Platformlar" },
+                { key: "mobile", title: "Mobil Uygulamalar (APK)" },
+                { key: "desktop", title: "Masaüstü Uygulamaları (EXE)" },
+              ] as const
+            ).map((group) => {
+              const items = filteredProjects.filter(
+                (p) => p.category === group.key
+              );
+              if (items.length === 0) return null;
+              return (
+                <section
+                  key={group.key}
+                  className="rounded-2xl border border-stone-200/80 bg-white/40 p-5 sm:p-6"
+                >
+                  <div className="mb-5 flex items-center justify-between border-b border-stone-200/70 pb-3">
+                    <div className="flex items-center gap-2">
+                      <CategoryIcon category={group.key} />
+                      <h2 className="font-serif text-lg font-medium text-zinc-900">
+                        {group.title}
+                      </h2>
+                    </div>
+                    <span className="rounded-md bg-stone-100 px-2 py-0.5 font-mono text-xs text-stone-600">
+                      {items.length}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+                    {items.map((project) => (
+                      <article
+                        key={project.id}
+                        className={`group flex flex-col justify-between rounded-xl border border-stone-200/90 bg-white p-6 transition-all hover:border-stone-300 hover:shadow-sm ${
+                          project.featured ? "lg:col-span-2 md:col-span-2" : ""
+                        }`}
+                      >
+                        <div>
+                          <div className="mb-4 flex items-center justify-between gap-2">
+                            <span className="inline-flex items-center gap-1.5 rounded-md border border-stone-200 bg-[#F7F5F0] px-2.5 py-1 text-xs font-medium text-stone-700">
+                              <CategoryIcon category={project.category} />
+                              {project.categoryLabel}
+                            </span>
+                            <span className="font-mono text-xs text-stone-500">
+                              {project.version} · {project.platform}
+                            </span>
+                          </div>
+
+                          <h3 className="font-serif text-2xl font-medium tracking-tight text-zinc-900">
+                            {project.title}
+                          </h3>
+                          <p className="mt-1 text-sm font-medium text-amber-800">
+                            {project.subtitle}
+                          </p>
+                          <p className="mt-3 text-sm leading-relaxed text-stone-600">
+                            {project.description}
+                          </p>
+
+                          <div className="mt-4 flex flex-wrap gap-1.5">
+                            {project.techStack.map((tech) => (
+                              <span
+                                key={tech}
+                                className="rounded-md bg-stone-100 px-2 py-0.5 text-xs font-medium text-stone-600"
+                              >
+                                {tech}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t border-stone-100 pt-4">
+                          {project.liveUrl && (
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-zinc-900 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-zinc-800"
+                            >
+                              Siteye Git
+                              <ArrowUpRight className="h-3.5 w-3.5" />
+                            </a>
+                          )}
+
+                          {project.downloadUrl && (
+                            <a
+                              href={project.downloadUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-amber-700 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-amber-800"
+                            >
+                              <Download className="h-3.5 w-3.5" />
+                              {project.downloadLabel ?? "İndir"}
+                            </a>
+                          )}
+
+                          <button
+                            onClick={() => setSelectedProject(project)}
+                            className="ml-auto inline-flex min-h-[40px] items-center rounded-lg border border-stone-200 px-3 py-2 text-xs font-medium text-stone-700 transition-colors hover:bg-stone-50"
+                          >
+                            Detaylar
+                          </button>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              );
+            })}
+          </div>
         ) : (
           <section className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {filteredProjects.map((project) => (
